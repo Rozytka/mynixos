@@ -27,6 +27,6 @@
   ];
 
   programs.home-manager.enable = true;
-  programs.lazyvim.enable = true;
+ # programs.lazyvim.enable = true;
 
 }

@@ -3,20 +3,20 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    zapret.url = "github:kartavkun/zapret-discord-youtube";
+    zapret.url = "git+https://github.com/kartavkun/zapret-discord-youtube.git";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-    tg-ws-proxy.url = "github:pialtor/tg-ws-proxy-flake";
+    tg-ws-proxy.url = "git+https://github.com/pialtor/tg-ws-proxy-flake.git";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    lazyvim.url = "github:pfassina/lazyvim-nix";  
+   # lazyvim.url = "github:pfassina/lazyvim-nix";  
     elyprism = {
-      url = "github:ElyPrismLauncher/Launcher";
+      url = "git+https://github.com/ElyPrismLauncher/Launcher.git";
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, lazyvim, elyprism, zapret, tg-ws-proxy, ... }@inputs: 
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, elyprism, zapret, tg-ws-proxy, ... }@inputs: 
     let
       system = "x86_64-linux";
     
@@ -43,7 +43,7 @@
           home-manager.users.rozytka = {
             imports = [ 
 	            ./home-manager/home.nix
-	            lazyvim.homeManagerModules.default
+#	            lazyvim.homeManagerModules.default
 	          ];
           };
 	      }

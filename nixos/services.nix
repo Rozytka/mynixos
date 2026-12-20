@@ -18,12 +18,12 @@ services = {
  xserver = {
      enable = true;
      excludePackages = [ pkgs.xterm];
-     videoDrivers = [ "nvidia" ];
+     videoDrivers = [ "modesetting" ];
     };
 
  zapret-discord-youtube = {
      enable = true;
-     configName = "general(ALT9)";
+     configName = "general (ALT9)";
     };
 
  dbus.enable = true;
